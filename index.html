@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bhaskara Travel Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+}
+
+:root {
+    --purple: #7857ff;
+    --cyan: #36d6ff;
+    --dark: #0b1020;
+    --card: #151d33;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #7857ff, #36d6ff);
+    color: white;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #7857ff;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,16,32,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #222c45;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #36d6ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+}
+
+.nav-links a:hover {
+    color: #36d6ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+    linear-gradient(90deg,
+    rgba(11,16,32,.95),
+    rgba(11,16,32,.75),
+    rgba(11,16,32,.25)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=90")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+    padding: 70px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(120,87,255,.2);
+    border: 1px solid #7857ff;
+    padding: 8px 15px;
+    border-radius: 30px;
+    color: #c7b8ff;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #7857ff, #36d6ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat h2 {
+    color: #36d6ff;
+    font-size: 27px;
+}
+
+.stat p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* SECTION */
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: #36d6ff;
+}
+
+.section-title p {
+    color: #94a3b8;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid #26334d;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #7857ff;
+    box-shadow: 0 15px 35px #7857ff20;
+}
+
+.service-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.service-content {
+    padding: 22px;
+}
+
+.service-content h3 {
+    margin-bottom: 10px;
+}
+
+.service-content p {
+    color: #94a3b8;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+/* HOTELS */
+
+.hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+.hotel-card {
+    background: var(--card);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #26334d;
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.hotel-info {
+    padding: 20px;
+}
+
+.hotel-info h3 {
+    margin-bottom: 8px;
+}
+
+.hotel-info p {
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.hotel-price {
+    font-size: 25px;
+    color: #36d6ff;
+    font-weight: bold;
+}
+
+.hotel-price small {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* FOOD */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+.food-card {
+    background: var(--card);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #26334d;
+}
+
+.food-card img {
+    height: 150px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.food-card div {
+    padding: 15px;
+}
+
+.food-card h3 {
+    margin-bottom: 8px;
+}
+
+.food-card p {
+    color: #36d6ff;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* OFFERS */
+
+.offer-section {
+    background:
+    linear-gradient(135deg,#34206e,#111a35);
+    border: 1px solid #7857ff;
+    border-radius: 25px;
+    padding: 45px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.offer-section h2 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.offer-section p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.offer-section img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.offer-label {
+    color: #ffd54a;
+    font-weight: bold;
+}
+
+/* REWARDS */
+
+.reward-section {
+    background: linear-gradient(135deg,#171d39,#292052);
+    border: 1px solid #51418c;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+}
+
+.reward-section h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.coin {
+    font-size: 70px;
+    animation: float 2s infinite alternate;
+}
+
+.reward-section p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.reward-steps {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.reward-step {
+    background: #151d33;
+    border: 1px solid #51418c;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 160px;
+}
+
+.reward-step h3 {
+    color: #36d6ff;
+    margin-bottom: 8px;
+}
+
+@keyframes float {
+    from {transform: translateY(0);}
+    to {transform: translateY(-15px);}
+}
+
+/* LOGIN MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: #151d33;
+    border: 1px solid #7857ff;
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #0b1020;
+    border: 1px solid #35405a;
+    color: white;
+    border-radius: 9px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #26334d;
+    padding: 30px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+footer span {
+    color: #36d6ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .offer-section {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .offer-section h2 {
+        font-size: 30px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container navbar">
+
+<div class="logo">
+✈ Bhaskara<span>Travel</span>
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#hotels">Hotels</a>
+<a href="#food">Food</a>
+<a href="#rewards">Rewards</a>
+</div>
+
+<button class="primary-btn" onclick="openLogin()">Login / Sign Up</button>
+
+</div>
+</header>
+
+<!-- HERO LANDING -->
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-content">
+
+<div class="tag">🌍 Your Journey Starts Here</div>
+
+<h1>
+Hello, I am <span>BhaskaraTN</span>
+<br>
+Explore The World
+</h1>
+
+<p>
+Discover beautiful destinations, book hotels, travel by bus,
+flight or train, and enjoy amazing food offers.
+Your complete travel experience starts here.
+</p>
+
+<div class="hero-buttons">
+<button class="primary-btn" onclick="openLogin()">
+Start Your Journey ✈
+</button>
+
+<button class="secondary-btn" onclick="document.getElementById('services').scrollIntoView()">
+Explore Services
+</button>
+</div>
+
+<div class="hero-stats">
+
+<div class="stat">
+<h2>5+</h2>
+<p>Travel Services</p>
+</div>
+
+<div class="stat">
+<h2>₹0</h2>
+<p>First Pizza Offer</p>
+</div>
+
+<div class="stat">
+<h2>10 🪙</h2>
+<p>Free Biriyani Reward</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container">
+
+<div class="section-title">
+<h2>Explore Our <span>Services</span></h2>
+<p>Everything you need for your journey in one place.</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=80">
+<div class="service-content">
+<h3>🚌 Bus Booking</h3>
+<p>Travel comfortably and discover new places.</p>
+<button class="primary-btn" onclick="openLogin()">Book Bus</button>
+</div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80">
+<div class="service-content">
+<h3>✈ Flight Booking</h3>
+<p>Fly to your dream destination.</p>
+<button class="primary-btn" onclick="openLogin()">Book Flight</button>
+</div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80">
+<div class="service-content">
+<h3>🚆 Train Booking</h3>
+<p>Enjoy affordable railway journeys.</p>
+<button class="primary-btn" onclick="openLogin()">Book Train</button>
+</div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80">
+<div class="service-content">
+<h3>🍔 Food Ordering</h3>
+<p>Enjoy delicious meals and special offers.</p>
+<button class="primary-btn" onclick="openLogin()">Order Food</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- HOTELS -->
+
+<section id="hotels">
+<div class="container">
+
+<div class="section-title">
+<h2>Find Your <span>Perfect Stay</span></h2>
+<p>Comfort, luxury and affordable rooms.</p>
+</div>
+
+<div class="hotel-grid">
+
+<div class="hotel-card">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=90">
+<div class="hotel-info">
+<h3>Deluxe Room</h3>
+<p>Comfortable accommodation with modern facilities.</p>
+<div class="hotel-price">₹2,000 <small>/ night</small></div>
+<button class="primary-btn" onclick="openLogin()">Book Now</button>
+</div>
+</div>
+
+<div class="hotel-card">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=90">
+<div class="hotel-info">
+<h3>Premium Room</h3>
+<p>Enjoy a spacious and relaxing premium stay.</p>
+<div class="hotel-price">₹3,500 <small>/ night</small></div>
+<button class="primary-btn" onclick="openLogin()">Book Now</button>
+</div>
+</div>
+
+<div class="hotel-card">
+<img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=90">
+<div class="hotel-info">
+<h3>Luxury Suite</h3>
+<p>Experience luxury with beautiful interiors.</p>
+<div class="hotel-price">₹5,000 <small>/ night</small></div>
+<button class="primary-btn" onclick="openLogin()">Book Now</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOD -->
+
+<section id="food">
+<div class="container">
+
+<div class="section-title">
+<h2>Delicious <span>Food & Offers</span></h2>
+<p>Explore food offers and demo budget items.</p>
+</div>
+
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🍕 Classic Pizza</h3>
+<p>₹60</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🍔 Burger</h3>
+<p>₹150</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🍛 Biriyani</h3>
+<p>₹200</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🥗 Meals</h3>
+<p>₹120</p>
+</div>
+</div>
+
+</div>
+
+<br><br>
+
+<div class="offer-section">
+
+<div>
+<div class="offer-label">🎉 NEW USER SPECIAL</div>
+<h2>First Classic Pizza FREE!</h2>
+<p>
+Join Bhaskara Travel Hub and enjoy your first Classic Pizza
+free with our special welcome offer.
+</p>
+<br>
+<button class="primary-btn" onclick="openLogin()">Claim Offer 🍕</button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=90">
+
+</div>
+
+<br><br>
+
+<h2 style="margin-bottom:20px">Budget Food — Under ₹5</h2>
+
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🍬 Candy</h3>
+<p>₹1</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🍪 Mini Biscuit</h3>
+<p>₹2</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>☕ Tea Sample</h3>
+<p>₹3</p>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80">
+<div>
+<h3>🥨 Small Snack</h3>
+<p>₹4</p>
+</div>
+</div>
+
+</div>
+
+<p style="color:#94a3b8;margin-top:15px">
+*Under ₹5 items are demo prices for testing the reward system.
+</p>
+
+</div>
+</section>
+
+<!-- REWARDS -->
+
+<section id="rewards">
+<div class="container">
+
+<div class="reward-section">
+
+<div class="coin">🪙</div>
+
+<h2>Travel & Earn Rewards</h2>
+
+<p>
+Book your journey, earn coins and unlock exciting rewards.
+</p>
+
+<div class="reward-steps">
+
+<div class="reward-step">
+<h3>₹5+</h3>
+<p>Eligible booking</p>
+</div>
+
+<div class="reward-step">
+<h3>+1 🪙</h3>
+<p>Coin earned</p>
+</div>
+
+<div class="reward-step">
+<h3>10 🪙</h3>
+<p>Free Biriyani 🍛</p>
+</div>
+
+</div>
+
+<br>
+
+<div class="offer-section">
+
+<div>
+<div class="offer-label">🎁 SPECIAL REWARD</div>
+<h2>Collect 10 Coins & Get Free Biriyani</h2>
+<p>
+Every booking of ₹5 or more earns you one reward coin.
+Collect 10 coins and redeem them for a free Biriyani coupon!
+</p>
+
+<br>
+<button class="primary-btn" onclick="openLogin()">Start Earning Coins</button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1633945274309-2c16c9682a8c?auto=format&fit=crop&w=900&q=90">
+
+</div>
+
+</div>
+</section>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-box">
+
+<h2>Welcome to Bhaskara Travel Hub ✈</h2>
+
+<p style="color:#94a3b8;margin-bottom:15px">
+Login or create a demo account.
+</p>
+
+<select id="loginRole">
+<option value="user">User Login</option>
+<option value="admin">Admin Login</option>
+</select>
+
+<input id="loginEmail" placeholder="Email / Admin ID">
+
+<input id="loginPassword" type="password" placeholder="Password">
+
+<div class="modal-buttons">
+
+<button class="primary-btn" onclick="login()">Login</button>
+
+<button class="secondary-btn" onclick="closeLogin()">Close</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 Bhaskara Travel Hub | Designed by <span>BhaskaraTN</span></p>
+<p style="margin-top:10px">Your journey, your rewards, your experience ✈</p>
+</footer>
+
+<script>
+
+/* LOGIN MODAL */
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+/* DEMO LOGIN */
+
+function login() {
+
+    const role = document.getElementById("loginRole").value;
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if(!email || !password) {
+        alert("Please enter email and password.");
+        return;
+    }
+
+    if(role === "admin") {
+
+        if(email === "bhaskaratn@2006" &&
+           password === "8951668342") {
+
+            alert("Admin login successful!");
+
+        } else {
+            alert("Incorrect admin login.");
+        }
+
+        return;
+    }
+
+    if(!email.includes("@")) {
+        alert("Enter a valid email.");
+        return;
+    }
+
+    alert("Welcome " + email + "!\n\nYour demo account is ready.");
+
+    closeLogin();
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("loginModal");
+
+    if(event.target === modal) {
+        closeLogin();
+    }
+}
+
+</script>
+
+</body>
+</html>
